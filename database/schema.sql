@@ -1,6 +1,6 @@
 CREATE TABLE IF NOT EXISTS users (
  id INTEGER PRIMARY KEY, username TEXT UNIQUE NOT NULL, full_name TEXT NOT NULL,
- password_hash TEXT NOT NULL, role TEXT NOT NULL CHECK(role IN ('admin','user')),
+ password_hash TEXT NOT NULL, role TEXT NOT NULL CHECK(role='admin'),
  created_at TEXT DEFAULT CURRENT_TIMESTAMP
 );
 CREATE TABLE IF NOT EXISTS categories (
@@ -30,14 +30,6 @@ CREATE TABLE IF NOT EXISTS clinical_situations (
 CREATE TABLE IF NOT EXISTS situation_documents (
  situation_id INTEGER REFERENCES clinical_situations NOT NULL, document_id INTEGER REFERENCES documents NOT NULL,
  section_reference TEXT, PRIMARY KEY(situation_id,document_id)
-);
-CREATE TABLE IF NOT EXISTS favorites (
- user_id INTEGER NOT NULL REFERENCES users, document_id INTEGER NOT NULL REFERENCES documents,
- created_at TEXT DEFAULT CURRENT_TIMESTAMP, PRIMARY KEY(user_id,document_id)
-);
-CREATE TABLE IF NOT EXISTS view_history (
- id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL REFERENCES users,
- document_id INTEGER NOT NULL REFERENCES documents, viewed_at TEXT DEFAULT CURRENT_TIMESTAMP, UNIQUE(user_id,document_id)
 );
 CREATE TABLE IF NOT EXISTS activity_log (
  id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users, document_id INTEGER NOT NULL REFERENCES documents,

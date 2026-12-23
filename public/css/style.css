@@ -658,3 +658,18 @@ output {
     padding: 8px;
   }
 }
+nav .admin-link {
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 500;
+}
+@media (min-width: 801px) and (max-width: 1100px) {
+  nav {
+    justify-content: space-between;
+    gap: 8px;
+  }
+  nav a,
+  nav .admin-link {
+    font-size: 13px;
+  }
+}

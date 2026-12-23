@@ -5,6 +5,7 @@ const storage = path.resolve(process.env.MEDGUIDE_STORAGE || path.join(__dirname
 fs.mkdirSync(path.join(storage, 'documents'), { recursive: true })
 const db = new DatabaseSync(path.join(storage, 'medguide.sqlite'))
 db.exec('PRAGMA foreign_keys=ON')
+require('./migrate')(db, storage, transaction)
 db.exec(fs.readFileSync(path.join(__dirname, 'schema.sql'), 'utf8'))
 
 function transaction(work) {

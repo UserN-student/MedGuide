@@ -17,7 +17,6 @@ async function seed() {
   transaction(() => {
     const user = db.prepare('INSERT INTO users(username,full_name,password_hash,role) VALUES(?,?,?,?)')
     user.run('admin', 'Администратор', bcrypt.hashSync('Admin123', 10), 'admin')
-    user.run('user', 'Читатель', bcrypt.hashSync('User123', 10), 'user')
     const categories = [
       'Кардиология',
       'Пульмонология',
@@ -112,7 +111,7 @@ async function seed() {
         ),
       )
     })
-    db.exec('PRAGMA user_version=1')
+    db.exec('PRAGMA user_version=2')
   })
 }
 module.exports = seed

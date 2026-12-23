@@ -5,7 +5,7 @@ router.get('/me', (req, res) => res.json(req.session.user || null))
 router.post('/login', async (req, res, next) => {
   const { username, password } = req.body || {}
   if (typeof username !== 'string' || typeof password !== 'string') return res.sendStatus(400)
-  const row = db.prepare('SELECT * FROM users WHERE username=?').get(username.trim())
+  const row = db.prepare("SELECT * FROM users WHERE username=? AND role='admin'").get(username.trim())
   if (!row || !(await bcrypt.compare(password, row.password_hash)))
     return res.status(401).json({ error: 'Неверный логин или пароль' })
   req.session.regenerate((error) => {

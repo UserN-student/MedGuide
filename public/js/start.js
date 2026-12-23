@@ -2,8 +2,7 @@ async function start() {
   user = await api('me')
   header()
   if (page === 'login') return login()
-  if (!user && ['admin', 'favorites', 'history'].includes(page))
-    return location.replace('/login?back=/' + page)
+  if (!user && page === 'admin') return location.replace('/login')
   await loadLibrary()
   switch (page) {
     case 'home':
@@ -16,7 +15,7 @@ async function start() {
       return detail()
     case 'favorites':
     case 'history':
-      return profile()
+      return showList()
     case 'admin':
       return user.role === 'admin' ? admin() : (main.innerHTML = heading('Доступ ограничен'))
   }

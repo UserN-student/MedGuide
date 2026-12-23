@@ -3,8 +3,6 @@ const fs = require('node:fs')
 const { db } = require('../database/db')
 const { location } = require('../utils/pdf')
 const { rank } = require('../utils/search')
-const { requireUser } = require('../middleware/auth')
-
 function local(file) {
   const target = location(file)
   return Boolean(target && fs.existsSync(target))
@@ -20,20 +18,16 @@ router.get('/library', (req, res) => {
   const query = String(req.query.q || '')
     .trim()
     .slice(0, 160)
-  const user = req.session.user?.id || 0
   const docs = db
     .prepare(
       `SELECT d.*,c.name category,${versionFields},
-  (SELECT count(*) FROM document_versions WHERE document_id=d.id) version_count,
-  f.user_id IS NOT NULL favorite,h.viewed_at,h.id view_order
+  (SELECT count(*) FROM document_versions WHERE document_id=d.id) version_count
   ${query ? ',v.indexed_text' : ''}
   FROM documents d JOIN categories c ON c.id=d.category_id
   JOIN document_versions v ON v.document_id=d.id AND v.is_current=1
-  LEFT JOIN favorites f ON f.document_id=d.id AND f.user_id=?
-  LEFT JOIN view_history h ON h.document_id=d.id AND h.user_id=?
   ORDER BY d.updated_at DESC,v.publication_date DESC,d.id DESC`,
     )
-    .all(user, user)
+    .all()
   const situations = db
     .prepare(
       `SELECT s.*,c.name category FROM clinical_situations s
@@ -64,24 +58,5 @@ router.get('/versions/:id/pdf', (req, res) => {
   const file = location(row.file_path)
   if (req.query.download) return res.download(file, 'MedGuide-' + req.params.id + '.pdf')
   res.type('application/pdf').sendFile(file)
-})
-router.post('/profile/:id/:action', requireUser, (req, res) => {
-  const id = req.params.id
-  const user = req.session.user.id
-  if (!db.prepare('SELECT 1 FROM documents WHERE id=?').get(id)) return res.sendStatus(404)
-  switch (req.params.action) {
-    case 'view':
-      db.prepare('INSERT OR REPLACE INTO view_history(user_id,document_id) VALUES(?,?)').run(user, id)
-      break
-    case 'save':
-      db.prepare('INSERT OR IGNORE INTO favorites(user_id,document_id) VALUES(?,?)').run(user, id)
-      break
-    case 'remove':
-      db.prepare('DELETE FROM favorites WHERE user_id=? AND document_id=?').run(user, id)
-      break
-    default:
-      return res.sendStatus(404)
-  }
-  res.json({ ok: true })
 })
 module.exports = router

@@ -31,22 +31,8 @@ function badge(d) {
     : '<span class="badge gray">В архиве</span>'
 }
 function bookmark(d) {
-  return `<button class="plain ${d.favorite ? 'saved' : ''}" aria-label="${d.favorite ? 'Удалить из избранного' : 'В избранное'}" onclick="favorite(${d.id},this)">${icon('bookmark')}</button>`
-}
-async function favorite(id, button) {
-  if (!user)
-    return (location.href = '/login?back=' + encodeURIComponent(location.pathname + location.search))
-  const d = documents.find((item) => item.id === id)
-  button.disabled = true
-  try {
-    await api('profile/' + id + '/' + (d.favorite ? 'remove' : 'save'), {})
-    d.favorite = !d.favorite
-    if (page === 'favorites') profile()
-    else button.outerHTML = bookmark(d)
-    notify(d.favorite ? 'Добавлено в избранное' : 'Удалено из избранного')
-  } finally {
-    button.disabled = false
-  }
+  const saved=readLists()?.favorites.includes(d.id)
+  return `<button data-bookmark="${d.id}" class="plain ${saved ? 'saved' : ''}" aria-label="${saved ? 'Удалить из избранного' : 'В избранное'}" onclick="favorite(${d.id},this)">${icon('bookmark')}</button>`
 }
 function compact(d) {
   return `<div class="row"><span class="tile">${icon('file')}</span><a class="grow" href="/document?id=${d.id}">${esc(d.title)}<small>${esc(d.category)} · ${esc(d.source)} · ${date(d.publication_date)}</small></a>${bookmark(d)}</div>`
@@ -127,16 +113,6 @@ function catalog() {
       `<div class="appear"><p>Найдено: ${rows.length}</p><div class="${isDoc ? '' : 'panel list'}">${rows.map((d) => (isDoc ? card(d) : situationRow(d))).join('') || empty}</div></div>`
   })
 }
-function profile() {
-  const history = page === 'history'
-  const rows = history
-    ? documents.filter((d) => d.viewed_at).sort((a, b) => b.view_order - a.view_order)
-    : documents.filter((d) => d.favorite)
-  main.innerHTML =
-    heading(history ? 'История просмотров' : 'Избранное') +
-    (rows.map((d) => (history ? `<small>${time(d.viewed_at)}</small>` : '') + card(d)).join('') ||
-      '<p>Здесь пока нет документов. <a href="/documents">К каталогу</a></p>')
-}
 function files(v) {
   const file = '/api/versions/' + v.version_id + '/pdf'
   return `<div class="actions">${external(v.local ? file : v.pdf_url, 'Открыть PDF', 'btn')}${v.local ? `<a class="btn soft" download href="${file}?download=1">Скачать PDF</a>` : ''}${external(v.source_url, 'Источник')}</div>`
@@ -197,5 +173,5 @@ async function detail() {
  }</div>
  ${group('Связанные ситуации', 'situations', linked.map(situationRow).join(''))}</div>`
   if ($('#compare')) $('#compare').onclick = () => compare(versions)
-  if (user) await api('profile/' + key + '/view', {})
+  recordView(key)
 }

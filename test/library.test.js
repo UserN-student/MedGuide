@@ -42,15 +42,14 @@ test('Справочник, права, редакции и целостност
     ['NG115', 'NG250'],
   )
   await request('admin/activity', undefined, 403)
-  await request('profile/1/save', {}, 401)
-  await request('login', { username: 'user', password: 'wrong' }, 401)
-  await request('login', { username: 'user', password: 'User123' })
+  for (const action of ['save', 'remove', 'view']) {
+    assert.equal((await fetch(base + 'profile/1/' + action, { method: 'POST' })).status, 404)
+  }
+  await request('login', { username: 'user', password: 'User123' }, 401)
+  await request('login', { username: 'admin', password: 'wrong' }, 401)
   await request('admin/documents/1/status', { status: 'archived' }, 403)
-  await request('profile/1/save', {})
-  await request('profile/1/view', {})
-  const first = (await request('library')).documents.find((d) => d.id === 1)
-  assert.ok(first.favorite && first.viewed_at)
-  await request('profile/1/remove', {})
+  assert.deepEqual(db.prepare('SELECT role FROM users').all().map(row => row.role), ['admin'])
+  assert.ok(catalog.documents.every(d => !('favorite' in d || 'viewed_at' in d)))
   await request('login', { username: 'admin', password: 'Admin123' })
   const meta = { title: 'Пример', keywords: '', description: 'Тест', category_id: 1 }
   const edition = {

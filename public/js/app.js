@@ -22,7 +22,6 @@ function time(value) {
 const paths = {
   search: 'M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M16 16l6 6',
   arrow: 'M4 12h16m-6-6 6 6-6 6',
-  user: 'M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 7 0 0 1 16 0',
   file: 'M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h6',
   bookmark: 'M6 3h12v18l-6-4-6 4z',
   clock: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2',
@@ -97,24 +96,23 @@ function header() {
     ['favorites', 'Избранное'],
     ['history', 'История'],
   ]
-  if (user?.role === 'admin') items.push(['admin', 'Управление'])
+  if (user) items.push(['admin', 'Управление'])
+  else items.push(['login', 'Вход для администратора'])
   $('header').innerHTML =
     `<div class="wrap"><a class="logo" href="/"><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="8" fill="#5956be"/><path stroke="white" stroke-width="4" d="M18 7v14M11 14h14"/><path stroke="white" d="M6 22l12 6 12-6"/></svg>MedGuide</a>
  <button id="menu" class="plain" aria-controls="sections" aria-expanded="false" onclick="this.setAttribute('aria-expanded',document.querySelector('nav').classList.toggle('open'))">Меню</button>
- <nav id="sections">${items.map(([path, label]) => `<a class="${page === path || page + 's' === path ? 'active' : ''}" href="/${path === 'home' ? '' : path}">${label}</a>`).join('')}</nav>
- ${user ? `<button class="soft" title="${esc(user.name)}" onclick="logout()">Выйти</button>` : `<a class="btn soft" href="/login">${icon('user')}Войти</a>`}</div>`
+ <nav id="sections">${items.map(([path, label]) => `<a class="${path === 'login' ? 'admin-link ' : ''}${page === path || page + 's' === path ? 'active' : ''}" href="/${path === 'home' ? '' : path}">${label}</a>`).join('')}</nav>
+ ${user ? `<button class="soft" title="${esc(user.name)}" onclick="logout()">Выйти</button>` : ''}</div>`
 }
 async function logout() {
   await api('logout', {})
   location.href = '/'
 }
 function login() {
-  main.innerHTML = `<form class="panel login">${heading('Вход в MedGuide')}<label>Логин<input name="username" autocomplete="username" required></label><label>Пароль<input type="password" name="password" autocomplete="current-password" required></label><output></output><button>Войти</button></form>`
+  main.innerHTML = `<form class="panel login">${heading('Вход для администратора')}<label>Логин<input name="username" autocomplete="username" required></label><label>Пароль<input type="password" name="password" autocomplete="current-password" required></label><output></output><button>Войти</button></form>`
   $('form').onsubmit = async (e) => {
     e.preventDefault()
-    const account = await api('login', Object.fromEntries(new FormData(e.target)))
-    const back = params.get('back')
-    location.href =
-      back && /^\/[a-z]+(\?id=\d+)?$/.test(back) ? back : account.role === 'admin' ? '/admin' : '/'
+    await api('login', Object.fromEntries(new FormData(e.target)))
+    location.href = '/admin'
   }
 }
