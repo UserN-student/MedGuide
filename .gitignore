@@ -1,0 +1,12 @@
+node_modules/
+storage/
+*.sqlite*
+*.db*
+.env*
+*.log
+*.tmp
+*.temp
+*~
+secrets/
+.DS_Store
+Thumbs.db
