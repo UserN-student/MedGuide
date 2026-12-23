@@ -12,5 +12,12 @@ app.use(session({
   cookie:{ httpOnly:true, sameSite:'lax', maxAge: 8*3600000 }
 }))
 
+app.use('/api', (req,res,next)=>{
+  res.set('Cache-Control','no-store')
+  if(req.method!=='GET' && req.headers['sec-fetch-site']==='cross-site') return res.sendStatus(403)
+  next()
+},require('./routes/auth'),require('./routes/library'))
+
 const port = process.env.PORT || 3003
 require('./database/seed')().then(() => app.listen(port, 'localhost', () => console.log('MedGuide http://localhost:' + port)))
+
