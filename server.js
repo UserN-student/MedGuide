@@ -13,4 +13,4 @@ app.use(session({
 }))
 
 const port = process.env.PORT || 3003
-app.listen(port, 'localhost', () => console.log('MedGuide http://localhost:' + port))
+require('./database/seed')().then(() => app.listen(port, 'localhost', () => console.log('MedGuide http://localhost:' + port)))

@@ -1,0 +1,316 @@
+[
+  {
+    "code": "ng136",
+    "category": 0,
+    "name": "Артериальная гипертензия у взрослых",
+    "keywords": "гипертония, АГ, давление",
+    "original": "Hypertension in adults: diagnosis and management",
+    "dates": [
+      "2019-08-28",
+      "2026-02-26"
+    ],
+    "pdf": "https://www.nice.org.uk/guidance/ng136/resources/hypertension-in-adults-diagnosis-and-management-pdf-66141722710213",
+    "topics": {
+      "Измерение артериального давления": "measuring-blood-pressure",
+      "Диагностика гипертензии": "diagnosing-hypertension"
+    }
+  },
+  {
+    "code": "ng106",
+    "category": 0,
+    "name": "Хроническая сердечная недостаточность у взрослых",
+    "keywords": "ХСН, сердце",
+    "original": "Chronic heart failure in adults: diagnosis and management",
+    "dates": [
+      "2018-09-12",
+      "2025-09-03"
+    ],
+    "pdf": "https://www.nice.org.uk/guidance/ng106/resources/chronic-heart-failure-in-adults-diagnosis-and-management-pdf-66141541311685",
+    "topics": {
+      "Командная работа при сердечной недостаточности": "team-working-in-the-management-of-heart-failure",
+      "Диагностика сердечной недостаточности": "diagnosing-heart-failure"
+    }
+  },
+  {
+    "code": "ng196",
+    "category": 0,
+    "name": "Фибрилляция предсердий",
+    "keywords": "аритмия, ФП, сердце",
+    "original": "Atrial fibrillation: diagnosis and management",
+    "dates": [
+      "2021-04-27",
+      "2021-06-30"
+    ],
+    "pdf": "https://www.nice.org.uk/guidance/ng196/resources/atrial-fibrillation-diagnosis-and-management-pdf-66142085507269",
+    "topics": {
+      "Выявление фибрилляции предсердий": "detection-and-diagnosis",
+      "Оценка риска инсульта и кровотечений": "assessment-of-stroke-and-bleeding-risks"
+    }
+  },
+  {
+    "code": "ng245",
+    "category": 1,
+    "name": "Бронхиальная астма",
+    "keywords": "дыхание, астма, обследование",
+    "original": "Asthma: diagnosis, monitoring and chronic asthma management (BTS, NICE, SIGN)",
+    "dates": [
+      "2024-11-27"
+    ],
+    "pdf": "https://www.nice.org.uk/guidance/ng245/resources/asthma-diagnosis-monitoring-and-chronic-asthma-management-bts-nice-sign-pdf-66143958279109",
+    "topics": {
+      "Первичная оценка при подозрении на астму": "initial-clinical-assessment",
+      "Исследования для диагностики астмы": "objective-tests-for-diagnosing-asthma-in-adults-young-people-and-children-aged-5-to-16-with-a"
+    }
+  },
+  {
+    "code": "ng115",
+    "category": 1,
+    "name": "Хроническая обструктивная болезнь лёгких у лиц старше 16 лет",
+    "keywords": "ХОБЛ, лёгкие",
+    "original": "Chronic obstructive pulmonary disease in over 16s: diagnosis and management",
+    "dates": [
+      "2018-12-05",
+      "2019-07-26"
+    ],
+    "pdf": "https://www.nice.org.uk/guidance/ng115/resources/chronic-obstructive-pulmonary-disease-in-over-16s-diagnosis-and-management-pdf-66141600098245",
+    "topics": {
+      "Диагностика ХОБЛ": "diagnosing-copd",
+      "Стабильное течение ХОБЛ": "managing-stable-copd"
+    }
+  },
+  {
+    "code": "ng250",
+    "category": 1,
+    "name": "Пневмония",
+    "keywords": "воспаление лёгких, пневмония",
+    "original": "Pneumonia: diagnosis and management",
+    "dates": [
+      "2025-09-02"
+    ],
+    "pdf": "https://www.nice.org.uk/guidance/ng250/resources/pneumonia-diagnosis-and-management-pdf-66144010347205",
+    "topics": {
+      "Первое обращение при пневмонии": "first-contact-with-nhs-services-remote-or-in-person",
+      "Оценка внебольничной пневмонии": "assessing-community-acquired-pneumonia"
+    }
+  },
+  {
+    "code": "cg150",
+    "category": 2,
+    "name": "Головная боль у лиц старше 12 лет",
+    "keywords": "мигрень, головная боль",
+    "original": "Headaches in over 12s: diagnosis and management",
+    "dates": [
+      "2012-09-19",
+      "2025-06-03"
+    ],
+    "pdf": "https://www.nice.org.uk/guidance/cg150/resources/headaches-in-over-12s-diagnosis-and-management-pdf-35109624582853",
+    "topics": {
+      "Оценка жалоб на головную боль": "assessment",
+      "Диагностика при головной боли": "diagnosis"
+    }
+  },
+  {
+    "code": "ng128",
+    "category": 2,
+    "name": "Инсульт и транзиторная ишемическая атака у лиц старше 16 лет",
+    "keywords": "ТИА, инсульт",
+    "original": "Stroke and transient ischaemic attack in over 16s: diagnosis and initial management",
+    "dates": [
+      "2019-05-01",
+      "2022-04-13"
+    ],
+    "pdf": "https://www.nice.org.uk/guidance/ng128/resources/stroke-and-transient-ischaemic-attack-in-over-16s-diagnosis-and-initial-management-pdf-66141665603269",
+    "topics": {
+      "Распознавание симптомов инсульта и ТИА": "rapid-recognition-of-symptoms-and-diagnosis",
+      "Визуализация при подозрении на ТИА": "imaging-for-people-who-have-had-a-suspected-tia-or-acute-non-disabling-stroke"
+    }
+  },
+  {
+    "code": "ng17",
+    "category": 3,
+    "name": "Сахарный диабет 1-го типа у взрослых",
+    "keywords": "СД1, диабет",
+    "original": "Type 1 diabetes in adults: diagnosis and management",
+    "dates": [
+      "2015-08-26",
+      "2022-08-17"
+    ],
+    "pdf": "https://www.nice.org.uk/guidance/ng17/resources/type-1-diabetes-in-adults-diagnosis-and-management-pdf-1837276469701",
+    "topics": {
+      "Диагностика диабета 1-го типа и первичный план помощи": "diagnosis-and-early-care-plan",
+      "Индивидуальная поддержка при диабете": "support-and-individualised-care"
+    }
+  },
+  {
+    "code": "ng145",
+    "category": 3,
+    "name": "Заболевания щитовидной железы",
+    "keywords": "гипотиреоз, щитовидная железа",
+    "original": "Thyroid disease: assessment and management",
+    "dates": [
+      "2019-11-20",
+      "2023-10-12"
+    ],
+    "pdf": "https://www.nice.org.uk/guidance/ng145/resources/thyroid-disease-assessment-and-management-pdf-66141781496773",
+    "topics": {
+      "Информация для семей пациентов с заболеваниями щитовидной железы": "information-for-people-with-thyroid-disease-their-families-and-carers",
+      "Обследование при нарушении функции щитовидной железы": "investigating-suspected-thyroid-dysfunction"
+    }
+  },
+  {
+    "code": "ng20",
+    "category": 4,
+    "name": "Целиакия",
+    "keywords": "глютен, целиакия",
+    "original": "Coeliac disease: recognition, assessment and management",
+    "dates": [
+      "2015-09-02"
+    ],
+    "pdf": "https://www.nice.org.uk/guidance/ng20/resources/coeliac-disease-recognition-assessment-and-management-pdf-1837325178565",
+    "topics": {
+      "Выявление целиакии": "recognition-of-coeliac-disease",
+      "Серологические исследования при целиакии": "serological-testing-for-coeliac-disease"
+    }
+  },
+  {
+    "code": "cg184",
+    "category": 4,
+    "name": "Гастроэзофагеальная рефлюксная болезнь и диспепсия у взрослых",
+    "keywords": "ГЭРБ, диспепсия",
+    "original": "Gastro-oesophageal reflux disease and dyspepsia in adults: investigation and management",
+    "dates": [
+      "2014-09-03",
+      "2019-10-18"
+    ],
+    "pdf": "https://www.nice.org.uk/guidance/cg184/resources/gastrooesophageal-reflux-disease-and-dyspepsia-in-adults-investigation-and-management-pdf-35109812699845",
+    "topics": {
+      "Направление на эндоскопию при ГЭРБ и диспепсии": "referral-guidance-for-endoscopy-2",
+      "Диспепсия до проведения обследования": "interventions-for-uninvestigated-dyspepsia-2"
+    }
+  },
+  {
+    "code": "cg61",
+    "category": 4,
+    "name": "Синдром раздражённого кишечника у взрослых",
+    "keywords": "СРК, кишечник",
+    "original": "Irritable bowel syndrome in adults: diagnosis and management",
+    "dates": [
+      "2008-02-23",
+      "2017-04-04"
+    ],
+    "pdf": "https://www.nice.org.uk/guidance/cg61/resources/irritable-bowel-syndrome-in-adults-diagnosis-and-management-pdf-975562917829",
+    "topics": {
+      "Диагностика синдрома раздражённого кишечника": "diagnosis-of-ibs",
+      "Ведение пациентов с СРК": "clinical-management-of-ibs"
+    }
+  },
+  {
+    "code": "ng33",
+    "category": 5,
+    "name": "Туберкулёз",
+    "keywords": "ТБ, туберкулёз",
+    "original": "Tuberculosis",
+    "dates": [
+      "2016-01-13",
+      "2024-02-16"
+    ],
+    "pdf": "https://www.nice.org.uk/guidance/ng33/resources/tuberculosis-pdf-1837390683589",
+    "topics": {
+      "Профилактика туберкулёза": "preventing-tb",
+      "Латентная туберкулёзная инфекция": "latent-tb"
+    }
+  },
+  {
+    "code": "ng84",
+    "category": 5,
+    "name": "Острая боль в горле и антимикробная терапия",
+    "keywords": "горло, антибиотики",
+    "original": "Sore throat (acute): antimicrobial prescribing",
+    "dates": [
+      "2018-01-26"
+    ],
+    "pdf": "https://www.nice.org.uk/guidance/ng84/resources/sore-throat-acute-antimicrobial-prescribing-pdf-1837694694085",
+    "topics": {
+      "Ведение пациентов с острой болью в горле": "managing-acute-sore-throat",
+      "Раздел о самопомощи при боли в горле": "self-care"
+    }
+  },
+  {
+    "code": "ng143",
+    "category": 6,
+    "name": "Лихорадка у детей младше 5 лет",
+    "keywords": "температура, дети",
+    "original": "Fever in under 5s: assessment and initial management",
+    "dates": [
+      "2019-11-07",
+      "2021-11-26"
+    ],
+    "pdf": "https://www.nice.org.uk/guidance/ng143/resources/fever-in-under-5s-assessment-and-initial-management-pdf-66141778137541",
+    "topics": {
+      "Измерение температуры у детей до пяти лет": "thermometers-and-the-detection-of-fever",
+      "Клиническая оценка ребёнка с лихорадкой": "clinical-assessment-of-children-with-fever"
+    }
+  },
+  {
+    "code": "ng9",
+    "category": 6,
+    "name": "Бронхиолит у детей",
+    "keywords": "дети, бронхиолит",
+    "original": "Bronchiolitis in children: diagnosis and management",
+    "dates": [
+      "2015-06-01",
+      "2021-08-09"
+    ],
+    "pdf": "https://www.nice.org.uk/guidance/ng9/resources/bronchiolitis-in-children-diagnosis-and-management-pdf-51048523717",
+    "topics": {
+      "Диагностика бронхиолита у детей": "assessment-and-diagnosis",
+      "Направление к специалисту при бронхиолите": "when-to-refer"
+    }
+  },
+  {
+    "code": "ng224",
+    "category": 6,
+    "name": "Инфекция мочевых путей у детей младше 16 лет",
+    "keywords": "ИМП, дети",
+    "original": "Urinary tract infection in under 16s: diagnosis and management",
+    "dates": [
+      "2022-07-27"
+    ],
+    "pdf": "https://www.nice.org.uk/guidance/ng224/resources/urinary-tract-infection-in-under-16s-diagnosis-and-management-pdf-66143835667141",
+    "topics": {
+      "Диагностика инфекции мочевых путей у детей": "diagnosis",
+      "Острый период инфекции мочевых путей у детей": "acute-management"
+    }
+  },
+  {
+    "code": "ng203",
+    "category": 7,
+    "name": "Хроническая болезнь почек",
+    "keywords": "ХБП, почки",
+    "original": "Chronic kidney disease: assessment and management",
+    "dates": [
+      "2021-08-25",
+      "2021-11-24"
+    ],
+    "pdf": "https://www.nice.org.uk/guidance/ng203/resources/chronic-kidney-disease-assessment-and-management-pdf-66143713055173",
+    "topics": {
+      "Обследования при хронической болезни почек": "investigations-for-chronic-kidney-disease",
+      "Классификация ХБП у взрослых": "classification-of-ckd-in-adults"
+    }
+  },
+  {
+    "code": "ng238",
+    "category": 7,
+    "name": "Оценка и снижение сердечно-сосудистого риска",
+    "keywords": "ССЗ, профилактика, липиды",
+    "original": "Cardiovascular disease: risk assessment and reduction, including lipid modification",
+    "dates": [
+      "2023-12-14"
+    ],
+    "pdf": "https://www.nice.org.uk/guidance/ng238/resources/cardiovascular-disease-risk-assessment-and-reduction-including-lipid-modification-pdf-66143902851781",
+    "topics": {
+      "Оценка сердечно-сосудистого риска": "identifying-and-assessing-cardiovascular-disease-risk-for-people-without-established-cardiovascular",
+      "Образ жизни и профилактика сердечно-сосудистых заболеваний": "lifestyle-changes-for-the-primary-and-secondary-prevention-of-cardiovascular-disease"
+    }
+  }
+]
