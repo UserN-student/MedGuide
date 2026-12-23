@@ -31,7 +31,10 @@ app.use((err,req,res,next)=>{
   res.status(400).json({error:message})
 })
 
+app.get(['/documents','/document','/situations','/situation','/history','/favorites','/admin','/login'],
+ (req,res)=>res.sendFile(path.join(__dirname,'public/index.html')))
 const port = process.env.PORT || 3003
 require('./database/seed')().then(() => app.listen(port, 'localhost', () => console.log('MedGuide http://localhost:' + port)))
+
 
 
