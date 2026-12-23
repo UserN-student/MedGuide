@@ -18,6 +18,20 @@ app.use('/api', (req,res,next)=>{
   next()
 },require('./routes/auth'),require('./routes/library'))
 
+app.use('/api/admin',require('./routes/admin'))
+app.use((err,req,res,next)=>{
+  if(res.headersSent) return next(err)
+  let message='Не удалось выполнить операцию'
+  if(err.status===400) message=err.type?'Проверьте формат запроса':err.message
+  else if(err.code==='LIMIT_FILE_SIZE') message='Максимальный размер файла — 50 МБ'
+  else if(err.name==='MulterError') message='Проверьте файл и поля формы'
+  else if(err.errcode===2067) message='Такая запись уже существует'
+  else if(err.errcode===787) message='Запись используется или связанный объект не найден'
+  else {console.error(err);return res.status(500).json({error:message})}
+  res.status(400).json({error:message})
+})
+
 const port = process.env.PORT || 3003
 require('./database/seed')().then(() => app.listen(port, 'localhost', () => console.log('MedGuide http://localhost:' + port)))
+
 
