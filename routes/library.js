@@ -10,7 +10,7 @@ function local(file){
  return Boolean(target && fs.existsSync(target))
 }
 const versionFields=`v.id version_id,v.version_name,v.source,v.source_url,v.pdf_url,v.publication_date,
- v.file_path,v.is_current,v.change_description,v.indexed_text IS NOT NULL indexed`
+ v.file_path,v.is_current,v.change_description,v.indexed_text IS NOT NULL AS "indexed"`
 function visible(row){
  const {file_path,indexed_text,...data}=row
  if(file_path!==undefined) data.local=local(file_path)

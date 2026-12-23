@@ -120,4 +120,9 @@ h2{font-size:19px}
 .tile svg{width:19px}
 .filters select{width:45%;font-size:14px;padding:9px}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}.choices{max-height:230px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:12px}
+.choices input[type=url]{width:100%;margin-bottom:14px}
+.choices input:disabled{display:none}
+.management{flex-wrap:wrap}
+.management button,.management a{font-size:14px}
+@media(max-width:800px){.management .grow{flex-basis:100%}.management button{padding:7px}.management{gap:7px}}
